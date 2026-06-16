@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Valley Farm</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f8fafc;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:#166534;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 8%;
+    z-index:1000;
+}
+
+.logo{
+    font-size:1.4rem;
+    font-weight:bold;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)),
+    url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=1200");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero-content{
+    animation:fadeUp 1.5s ease;
+}
+
+.hero h1{
+    font-size:3rem;
+}
+
+.hero p{
+    margin:20px 0;
+    font-size:1.2rem;
+}
+
+.btn{
+    background:#22c55e;
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    text-decoration:none;
+}
+
+/* SECTION */
+section{
+    padding:80px 10%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+    color:#166534;
+}
+
+/* ABOUT */
+.about{
+    text-align:center;
+    line-height:1.8;
+}
+
+/* SEARCH */
+.search-box{
+    display:flex;
+    justify-content:center;
+    margin-bottom:30px;
+}
+
+.search-box input{
+    width:300px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+/* PRODUCTS */
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+}
+
+/* GALLERY */
+.slider{
+    max-width:700px;
+    margin:auto;
+}
+
+.slider img{
+    width:100%;
+    border-radius:10px;
+    height:400px;
+    object-fit:cover;
+}
+
+/* CONTACT */
+form{
+    max-width:500px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input, select{
+    padding:12px;
+}
+
+button{
+    background:#166534;
+    color:white;
+    border:none;
+    padding:12px;
+    cursor:pointer;
+}
+
+#message{
+    text-align:center;
+    color:green;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+footer{
+    background:#166534;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:768px){
+    nav{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .hero h1{
+        font-size:2rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">🌱 Green Valley Farm</div>
+
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Order</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Fresh Produce From Our Farm</h1>
+        <p>Healthy. Organic. Affordable.</p>
+        <a href="#products" class="btn">Explore Products</a>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">About Us</h2>
+
+    <div class="about">
+        Green Valley Farm supplies fresh vegetables, eggs and grains
+        directly from the farm to customers and businesses.
+    </div>
+</section>
+
+<section id="products">
+    <h2 class="section-title">Our Products</h2>
+
+    <div class="search-box">
+        <input
+        type="text"
+        id="search"
+        placeholder="Search products...">
+    </div>
+
+    <div class="products" id="productContainer">
+
+        <div class="card product">
+            <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?q=80&w=600">
+            <div class="card-content">
+                <h3>Tomatoes</h3>
+                <p>TZS 2,000/kg</p>
+            </div>
+        </div>
+
+        <div class="card product">
+            <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?q=80&w=600">
+            <div class="card-content">
+                <h3>Maize</h3>
+                <p>TZS 1,500/kg</p>
+            </div>
+        </div>
+
+        <div class="card product">
+            <img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?q=80&w=600">
+            <div class="card-content">
+                <h3>Eggs</h3>
+                <p>TZS 10,000/tray</p>
+            </div>
+        </div>
+
+        <div class="card product">
+            <img src="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?q=80&w=600">
+            <div class="card-content">
+                <h3>Onions</h3>
+                <p>TZS 2,500/kg</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="gallery">
+    <h2 class="section-title">Farm Gallery</h2>
+
+    <div class="slider">
+        <img id="slide"
+        src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=1200">
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Place an Order</h2>
+
+    <form id="orderForm">
+        <input type="text" placeholder="Your Name" required>
+
+        <input type="tel" placeholder="Phone Number" required>
+
+        <select required>
+            <option>Tomatoes</option>
+            <option>Maize</option>
+            <option>Eggs</option>
+            <option>Onions</option>
+        </select>
+
+        <input type="number" placeholder="Quantity" required>
+
+        <button type="submit">Submit Order</button>
+    </form>
+
+    <div id="message"></div>
+</section>
+
+<footer>
+    © 2026 Green Valley Farm
+</footer>
+
+<script>
+// Product Search
+const search = document.getElementById("search");
+
+search.addEventListener("keyup", () => {
+
+    const value = search.value.toLowerCase();
+
+    document.querySelectorAll(".product").forEach(product => {
+
+        const name = product.querySelector("h3")
+        .textContent.toLowerCase();
+
+        product.style.display =
+        name.includes(value)
+        ? "block"
+        : "none";
+    });
+});
+
+// Image Slider
+const images = [
+"https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=1200",
+"https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=1200",
+"https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1200"
+];
+
+let index = 0;
+
+setInterval(() => {
+
+    index++;
+
+    if(index >= images.length){
+        index = 0;
+    }
+
+    document.getElementById("slide").src = images[index];
+
+}, 3000);
+
+// Order Form
+document
+.getElementById("orderForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    document.getElementById("message")
+    .textContent =
+    "✅ Thank you! Your order has been received.";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
