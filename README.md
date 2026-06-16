@@ -1,13 +1,6 @@
 #  Green Valley Farm Website
 
-A responsive farm business website built using HTML, CSS, and JavaScript. The project simulates a real-world agricultural business platform where users can browse products, search items dynamically, view a gallery, and place orders online.
-
----
-
-##  Live Demo
-https://yourusername.github.io/farm-website/
-
----
+A responsive farm business website built using HTML, CSS, and JavaScript. The project simulates a real-world agricultural business platform where users can browse products, search items dynamically, view a gallery, and place orders 
 
 ## Project Description
 Green Valley Farm Website is a modern front-end project designed for a small agricultural business. It helps customers explore farm products, view images, and place orders through an interactive web interface.
